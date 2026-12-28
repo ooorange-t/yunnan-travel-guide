@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<!--
+  spots.html —— 云南旅游攻略 · 景点图鉴
+  内容：九处景点的图文卡片，可按地区筛选，点击卡片弹出大图与详细介绍。
+  技术：卡片数据由 spots.js 用 fetch 读取 spots.json 后动态生成；
+        筛选按钮与模态框属于 JavaScript 交互。
+  作者：ooorange-t
+-->
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="云南九处值得停下的景点：石林、洱海、丽江古城、玉龙雪山、普达措、泸沽湖、元阳梯田、热带植物园、和顺古镇。">
+  <title>景点图鉴 · 云南旅游攻略</title>
+  <link rel="stylesheet" href="bootstrap.min.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <nav class="navbar navbar-default navbar-fixed-top site-nav">
+    <div class="container">
+      <div class="navbar-header">
+        <button type="button" class="navbar-toggle collapsed" data-toggle="collapse" data-target="#mainNav" aria-expanded="false">
+          <span class="sr-only">展开导航</span>
+          <span class="icon-bar"></span>
+          <span class="icon-bar"></span>
+          <span class="icon-bar"></span>
+        </button>
+        <a class="navbar-brand" href="index.html"><span class="brand-mark">滇</span>云南旅游攻略</a>
+      </div>
+      <div class="collapse navbar-collapse" id="mainNav">
+        <ul class="nav navbar-nav navbar-right" id="mainMenu">
+          <li data-page="index"><a href="index.html">首页</a></li>
+          <li data-page="routes"><a href="routes.html">经典线路</a></li>
+          <li data-page="spots"><a href="spots.html">景点图鉴</a></li>
+          <li data-page="food"><a href="food.html">云南美食</a></li>
+          <li data-page="guide"><a href="guide.html">行程规划</a></li>
+          <li data-page="tips"><a href="tips.html">出行贴士</a></li>
+          <li class="nav-auth"><a href="login.html">登录 / 注册</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <section class="page-band">
+    <div class="container">
+      <span class="en">Spots</span>
+      <h1>景点图鉴 · 九处</h1>
+      <p>不是榜单，是九个“值得为它多留半天”的地方。每张照片下面都写了它在哪里、什么时候最好、去了要注意什么。</p>
+    </div>
+  </section>
+
+  <section class="section-tight">
+    <div class="container">
+
+      <div class="photo-hint">
+        <b>怎么看这一页：</b>先用地区筛选，再点任意一张卡片，可以看到大图和完整介绍（含海拔、开放时间、最佳季节与一条实用提醒）。所有景点的文字与图片，都由 JavaScript 读取 spots.json 生成。
+      </div>
+
+      <!-- 地区筛选按钮，点击由 spots.js 过滤卡片 -->
+      <div class="text-center" id="spotFilter" style="margin-bottom:8px;">
+        <span class="chip active" data-region="all">全部</span>
+        <span class="chip" data-region="昆明">昆明</span>
+        <span class="chip" data-region="大理">大理</span>
+        <span class="chip" data-region="丽江">丽江</span>
+        <span class="chip" data-region="香格里拉">香格里拉</span>
+        <span class="chip" data-region="西双版纳">西双版纳</span>
+        <span class="chip" data-region="其他">红河 · 腾冲</span>
+      </div>
+      <p class="result-count" id="spotCount">共 9 处景点</p>
+
+      <!-- 景点卡片由 spots.js 渲染到这里 -->
+      <div class="row" id="spotList"></div>
+
+      <p class="empty-tip" id="spotEmpty" style="display:none;">这个地区暂时没有收录景点，换一个看看。</p>
+
+    </div>
+  </section>
+
+  <!-- ============ 模态框：看大图与详细内容 ============ -->
+  <div class="modal fade" id="spotModal" tabindex="-1" role="dialog" aria-labelledby="spotModalTitle">
+    <div class="modal-dialog modal-lg" role="document">
+      <div class="modal-content">
+        <div class="modal-header">
+          <button type="button" class="close" data-dismiss="modal" aria-label="关闭"><span aria-hidden="true">&times;</span></button>
+          <h4 class="modal-title" id="spotModalTitle">景点详情</h4>
+        </div>
+        <div class="modal-body">
+          <img class="m-img" id="mImg" src="" alt="">
+          <p class="photo-note" id="mCaption"></p>
+          <p class="m-meta" id="mMeta"></p>
+          <p id="mIntro"></p>
+          <p class="m-meta" style="margin-top:18px;"><b>实用提醒：</b><span id="mTip"></span></p>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-default" data-dismiss="modal">关闭</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="row">
+        <div class="col-md-4 col-sm-6">
+          <h4><span class="brand-mark" style="border-color:rgba(255,255,255,.5);color:#fff;">滇</span>云南旅游攻略</h4>
+          <p>九处景点，九个理由多留半天。</p>
+        </div>
+        <div class="col-md-3 col-sm-6">
+          <h4>页面</h4>
+          <ul>
+            <li><a href="index.html">首页</a></li>
+            <li><a href="routes.html">经典线路</a></li>
+            <li><a href="food.html">云南美食</a></li>
+          </ul>
+        </div>
+        <div class="col-md-3 col-sm-6">
+          <h4>继续</h4>
+          <ul>
+            <li><a href="guide.html">行程规划</a></li>
+            <li><a href="tips.html">出行贴士</a></li>
+            <li><a href="login.html">登录 / 注册</a></li>
+          </ul>
+        </div>
+        <div class="col-md-2 col-sm-6">
+          <h4>说明</h4>
+          <p style="font-size:13px;">照片与文字说明对应，拍摄地点见图片下方注释。</p>
+        </div>
+      </div>
+      <div class="foot-bottom">
+        &copy; <span data-year>2026</span> 云南旅游攻略
+        <span class="split">|</span> 网络应用开发 · 综合实验一
+        <span class="split">|</span> ooorange-t
+      </div>
+    </div>
+  </footer>
+
+  <script src="jquery.min.js"></script>
+  <script src="bootstrap.min.js"></script>
+  <script src="echarts.min.js"></script>
+  <script src="common.js"></script>
+  <script src="spots.js"></script>
+</body>
+</html>

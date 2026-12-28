@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<!--
+  login.html —— 云南旅游攻略 · 登录页
+  内容：账号（用户名或手机号）与密码两项，用 JavaScript 做必要性校验，
+        校验通过后跳转到 index.html（首页）。
+  说明：本阶段只做前端校验，不核对账号是否注册过，也不保存任何信息。
+  作者：ooorange-t
+-->
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="云南旅游攻略登录页（前端表单校验演示）。">
+  <title>登录 · 云南旅游攻略</title>
+  <link rel="stylesheet" href="bootstrap.min.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <nav class="navbar navbar-default navbar-fixed-top site-nav">
+    <div class="container">
+      <div class="navbar-header">
+        <button type="button" class="navbar-toggle collapsed" data-toggle="collapse" data-target="#mainNav" aria-expanded="false">
+          <span class="sr-only">展开导航</span>
+          <span class="icon-bar"></span>
+          <span class="icon-bar"></span>
+          <span class="icon-bar"></span>
+        </button>
+        <a class="navbar-brand" href="index.html"><span class="brand-mark">滇</span>云南旅游攻略</a>
+      </div>
+      <div class="collapse navbar-collapse" id="mainNav">
+        <ul class="nav navbar-nav navbar-right" id="mainMenu">
+          <li data-page="index"><a href="index.html">首页</a></li>
+          <li data-page="routes"><a href="routes.html">经典线路</a></li>
+          <li data-page="spots"><a href="spots.html">景点图鉴</a></li>
+          <li data-page="food"><a href="food.html">云南美食</a></li>
+          <li data-page="guide"><a href="guide.html">行程规划</a></li>
+          <li data-page="tips"><a href="tips.html">出行贴士</a></li>
+          <li class="nav-auth"><a href="login.html">登录 / 注册</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <div class="auth-wrap">
+    <div class="container">
+      <div class="auth-card">
+        <h1>登录</h1>
+        <p class="sub">SIGN IN · 回到你的行程</p>
+
+        <p class="auth-tip">示范页面：只检查是否填写、长度是否合格，不核对账号是否注册过，也不会保存登录状态。</p>
+
+        <form id="loginForm" novalidate>
+          <div class="form-group">
+            <label for="loginUser">用户名或手机号</label>
+            <input type="text" class="form-control" id="loginUser" placeholder="请输入用户名或 11 位手机号" autocomplete="off">
+            <span class="err"></span>
+          </div>
+
+          <div class="form-group">
+            <label for="loginPwd">密码</label>
+            <input type="password" class="form-control" id="loginPwd" placeholder="请输入密码（至少 6 位）" autocomplete="current-password">
+            <span class="err"></span>
+          </div>
+
+          <div class="form-group" style="margin-bottom:26px;">
+            <label style="display:flex;align-items:center;font-size:13px;color:#4d5b56;">
+              <input type="checkbox" id="remember" style="margin:0 8px 0 0;">
+              <span>记住我（示范页面，不会真的记住）</span>
+            </label>
+          </div>
+
+          <button type="submit" class="btn-jade" id="loginBtn">登录并进入首页</button>
+        </form>
+
+        <p class="auth-foot">还没有账号？<a href="register.html">去注册</a></p>
+      </div>
+    </div>
+  </div>
+
+  <script src="jquery.min.js"></script>
+  <script src="bootstrap.min.js"></script>
+  <script src="common.js"></script>
+  <script src="validate.js"></script>
+</body>
+</html>

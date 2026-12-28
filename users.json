@@ -1,0 +1,22 @@
+{
+  "summary": { "total": 36, "today": 3, "active": 21 },
+  "byGroup": [
+    { "name": "一年级", "value": 14 },
+    { "name": "二年级", "value": 12 },
+    { "name": "三年级", "value": 7 },
+    { "name": "其他", "value": 3 }
+  ],
+  "byDay": [
+    { "name": "12-22", "value": 9 },
+    { "name": "12-23", "value": 4 },
+    { "name": "12-24", "value": 7 },
+    { "name": "12-25", "value": 3 },
+    { "name": "12-26", "value": 6 },
+    { "name": "12-27", "value": 4 },
+    { "name": "12-28", "value": 3 }
+  ],
+  "byStatus": [
+    { "name": "本周活跃", "value": 21 },
+    { "name": "本周未活跃", "value": 15 }
+  ]
+}

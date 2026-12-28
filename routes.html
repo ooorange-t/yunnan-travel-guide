@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<!--
+  routes.html —— 云南旅游攻略 · 经典线路
+  内容：四条按天数排好的线路（滇西北 / 滇南 / 滇东南 / 滇西），每条含概览、逐日安排、亮点与提醒。
+  技术：Bootstrap 选项卡（tab）切换四条线路，导航栏当前页由 common.js 自动高亮。
+  作者：ooorange-t
+-->
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="云南四条经典线路的逐日安排：滇西北、滇南、滇东南、滇西。">
+  <title>经典线路 · 云南旅游攻略</title>
+  <link rel="stylesheet" href="bootstrap.min.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <nav class="navbar navbar-default navbar-fixed-top site-nav">
+    <div class="container">
+      <div class="navbar-header">
+        <button type="button" class="navbar-toggle collapsed" data-toggle="collapse" data-target="#mainNav" aria-expanded="false">
+          <span class="sr-only">展开导航</span>
+          <span class="icon-bar"></span>
+          <span class="icon-bar"></span>
+          <span class="icon-bar"></span>
+        </button>
+        <a class="navbar-brand" href="index.html"><span class="brand-mark">滇</span>云南旅游攻略</a>
+      </div>
+      <div class="collapse navbar-collapse" id="mainNav">
+        <ul class="nav navbar-nav navbar-right" id="mainMenu">
+          <li data-page="index"><a href="index.html">首页</a></li>
+          <li data-page="routes"><a href="routes.html">经典线路</a></li>
+          <li data-page="spots"><a href="spots.html">景点图鉴</a></li>
+          <li data-page="food"><a href="food.html">云南美食</a></li>
+          <li data-page="guide"><a href="guide.html">行程规划</a></li>
+          <li data-page="tips"><a href="tips.html">出行贴士</a></li>
+          <li class="nav-auth"><a href="login.html">登录 / 注册</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <section class="page-band">
+    <div class="container">
+      <span class="en">Routes</span>
+      <h1>经典线路 · 四条</h1>
+      <p>把云南拆成四个方向，每个方向都排到“几天能走完”。点上面的选项切换线路，逐日安排都在下面。</p>
+    </div>
+  </section>
+
+  <section class="section-tight">
+    <div class="container">
+
+      <ul class="nav nav-tabs route-tabs" role="tablist">
+        <li role="presentation" class="active"><a href="#r1" aria-controls="r1" role="tab" data-toggle="tab">滇西北 · 8 天</a></li>
+        <li role="presentation"><a href="#r2" aria-controls="r2" role="tab" data-toggle="tab">滇南 · 5 天</a></li>
+        <li role="presentation"><a href="#r3" aria-controls="r3" role="tab" data-toggle="tab">滇东南 · 6 天</a></li>
+        <li role="presentation"><a href="#r4" aria-controls="r4" role="tab" data-toggle="tab">滇西 · 5 天</a></li>
+      </ul>
+
+      <div class="tab-content">
+
+        <!-- ========== 线路一：滇西北 ========== -->
+        <div role="tabpanel" class="tab-pane fade in active" id="r1">
+          <div class="route-overview">
+            <div class="kv">
+              <div><b>天数</b><strong>8 天 7 晚</strong></div>
+              <div><b>主要交通</b><strong>动车 + 包车</strong></div>
+              <div><b>海拔区间</b><strong>1 890 → 3 500 米</strong></div>
+              <div><b>强度</b><strong>中等，需要适应高原</strong></div>
+            </div>
+          </div>
+          <div class="row">
+            <div class="col-md-7">
+              <div class="tl">
+                <div class="tl-item">
+                  <div class="tl-day">D1 · 昆明</div>
+                  <h4>落地、适应、看一场红嘴鸥</h4>
+                  <p>长水机场到市区约一小时。下午去翠湖与云南大学老校区一带走走，晚上到南屏街或篆新农贸市场吃小锅米线。</p>
+                </div>
+                <div class="tl-item">
+                  <div class="tl-day">D2 · 昆明 → 大理</div>
+                  <h4>动车两小时，进古城</h4>
+                  <p>上午动车到大理，下午逛大理古城与崇圣寺三塔。古城人民路、洋人街一带的小店比主街安静。</p>
+                </div>
+                <div class="tl-item">
+                  <div class="tl-day">D3 · 大理</div>
+                  <h4>环洱海一整天</h4>
+                  <p>西岸生态廊道骑行（才村—喜洲段约二十公里），下午到喜洲看转角楼与稻田，傍晚回双廊看日落。</p>
+                </div>
+                <div class="tl-item">
+                  <div class="tl-day">D4 · 大理 → 丽江</div>
+                  <h4>动车一小时，上高原第一课</h4>
+                  <p>上午动车到丽江，下午进大研古城，狮子山万古楼看屋顶与雪山。晚上早点休息，别喝酒。</p>
+                </div>
+                <div class="tl-item">
+                  <div class="tl-day">D5 · 丽江</div>
+                  <h4>玉龙雪山与蓝月谷</h4>
+                  <p>大索道提前预约时段，上到 4 506 米不要快走。下午下山到蓝月谷，傍晚回束河古镇吃饭。</p>
+                </div>
+                <div class="tl-item">
+                  <div class="tl-day">D6 · 丽江 → 香格里拉</div>
+                  <h4>动车一个半小时，海拔再抬一千米</h4>
+                  <p>上午动车到香格里拉，下午独克宗古城与龟山公园的大转经筒，傍晚去松赞林寺看金顶的落日。</p>
+                </div>
+                <div class="tl-item">
+                  <div class="tl-day">D7 · 香格里拉</div>
+                  <h4>普达措与纳帕海</h4>
+                  <p>上午普达措国家公园（属都湖栈道慢走），下午纳帕海环湖看草原与马群。晚上不要洗澡、不要剧烈运动。</p>
+                </div>
+                <div class="tl-item">
+                  <div class="tl-day">D8 · 返程</div>
+                  <h4>香格里拉飞昆明或直飞</h4>
+                  <p>迪庆机场有直飞昆明的航班，天气不好时容易延误，返程机票尽量留出半天余量。</p>
+                </div>
+              </div>
+            </div>
+            <div class="col-md-5">
+              <div class="route-overview" style="margin-top:0;">
+                <p><b style="color:#c1592f;">亮点</b></p>
+                <p>
+                  <span class="tag">洱海骑行</span><span class="tag">玉龙雪山</span>
+                  <span class="tag">蓝月谷</span><span class="tag">普达措</span>
+                  <span class="tag">松赞林寺</span>
+                </p>
+                <p><b style="color:#c1592f;">住宿建议</b></p>
+                <p>大理住古城或双廊，丽江住古城边缘或束河，香格里拉住独克宗古城附近，方便步行。</p>
+                <p><b style="color:#c1592f;">三条提醒</b></p>
+                <p>1. 玉龙雪山大索道按预约时段进，迟到可能不放行。<br>
+                   2. 海拔从 1 890 米升到 3 500 米，第三天起动作放慢。<br>
+                   3. 十月中下旬普达措有彩林，是最值得多留半天的时段。</p>
+                <p style="margin-bottom:0;"><a href="spots.html">去景点图鉴看这九处的照片 →</a></p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ========== 线路二：滇南 ========== -->
+        <div role="tabpanel" class="tab-pane fade" id="r2">
+          <div class="route-overview">
+            <div class="kv">
+              <div><b>天数</b><strong>5 天 4 晚</strong></div>
+              <div><b>主要交通</b><strong>动车（中老铁路）</strong></div>
+              <div><b>海拔区间</b><strong>约 550 米，全程低海拔</strong></div>
+              <div><b>强度</b><strong>轻松，湿热注意防晒</strong></div>
+            </div>
+          </div>
+          <div class="row">
+            <div class="col-md-7">
+              <div class="tl">
+                <div class="tl-item">
+                  <div class="tl-day">D1 · 昆明 → 景洪</div>
+                  <h4>三小时动车，进热带</h4>
+                  <p>中老铁路昆明到西双版纳约三小时。傍晚到告庄西双景，逛星光夜市，吃香茅草烤鱼和菠萝饭。</p>
+                </div>
+                <div class="tl-item">
+                  <div class="tl-day">D2 · 勐仑</div>
+                  <h4>热带植物园一整天</h4>
+                  <p>西区看棕榈园、百花园、王莲池，坐电瓶车去东区走雨林栈道，看绞杀榕与大板根。</p>
+                </div>
+                <div class="tl-item">
+                  <div class="tl-day">D3 · 野象谷 / 曼听公园</div>
+                  <h4>雨林与佛寺</h4>
+                  <p>上午野象谷走高空栈道（看野象要运气），下午回市区曼听公园与总佛寺，晚上可以看篝火晚会。</p>
+                </div>
+                <div class="tl-item">
+                  <div class="tl-day">D4 · 傣族园 / 基诺山</div>
+                  <h4>寨子里的日常</h4>
+                  <p>橄榄坝傣族园看干栏式竹楼与泼水活动，或在基诺山走一段山地村寨。傍晚回景洪。</p>
+                </div>
+                <div class="tl-item">
+                  <div class="tl-day">D5 · 返程</div>
+                  <h4>动车或飞机回昆明</h4>
+                  <p>上午可以补一趟花卉园或买点普洱茶，下午返程。版纳机场直飞城市不多，多数人回昆明中转。</p>
+                </div>
+              </div>
+            </div>
+            <div class="col-md-5">
+              <div class="route-overview" style="margin-top:0;">
+                <p><b style="color:#c1592f;">亮点</b></p>
+                <p>
+                  <span class="tag">中老铁路</span><span class="tag">热带雨林</span>
+                  <span class="tag">王莲池</span><span class="tag">星光夜市</span>
+                  <span class="tag">傣味</span>
+                </p>
+                <p><b style="color:#c1592f;">住宿建议</b></p>
+                <p>告庄一带住宿集中、夜市就在楼下，但夜里较吵；想安静就住澜沧江对岸的市区。</p>
+                <p><b style="color:#c1592f;">三条提醒</b></p>
+                <p>1. 十一月到次年四月最舒服，五到十月湿热多雨。<br>
+                   2. 防晒霜、驱蚊液、薄长袖是必备，不要只带短裤。<br>
+                   3. 进入佛寺要脱鞋、衣着过膝，拍照先问一声。</p>
+                <p style="margin-bottom:0;"><a href="food.html">去美食页看傣味怎么点 →</a></p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ========== 线路三：滇东南 ========== -->
+        <div role="tabpanel" class="tab-pane fade" id="r3">
+          <div class="route-overview">
+            <div class="kv">
+              <div><b>天数</b><strong>6 天 5 晚</strong></div>
+              <div><b>主要交通</b><strong>高铁 + 包车</strong></div>
+              <div><b>海拔区间</b><strong>1 300 → 2 000 米</strong></div>
+              <div><b>强度</b><strong>偏强，多次早起</strong></div>
+            </div>
+          </div>
+          <div class="row">
+            <div class="col-md-7">
+              <div class="tl">
+                <div class="tl-item">
+                  <div class="tl-day">D1 · 昆明 → 普者黑</div>
+                  <h4>高铁一个半小时，赶一场日落</h4>
+                  <p>下午到普者黑，先去青龙山看日落，整片喀斯特峰林与水面在脚下展开。</p>
+                </div>
+                <div class="tl-item">
+                  <div class="tl-day">D2 · 普者黑</div>
+                  <h4>划船、荷塘与村子</h4>
+                  <p>上午坐船穿荷塘（六到九月荷花最盛），下午仙人洞村散步。这里节奏慢，适合把行程放松。</p>
+                </div>
+                <div class="tl-item">
+                  <div class="tl-day">D3 · 普者黑 → 元阳</div>
+                  <h4>长途转场，赶坝达日落</h4>
+                  <p>这一天路程最长，建议包车。傍晚到坝达观景台看日落，梯田的线条在斜光里最清楚。</p>
+                </div>
+                <div class="tl-item">
+                  <div class="tl-day">D4 · 元阳</div>
+                  <h4>多依树日出与阿者科村</h4>
+                  <p>五点半出发去多依树等日出，上午回酒店补觉，下午老虎嘴看日落，顺路进阿者科村看蘑菇房。</p>
+                </div>
+                <div class="tl-item">
+                  <div class="tl-day">D5 · 元阳 → 建水</div>
+                  <h4>从梯田到古城</h4>
+                  <p>上午转场建水，下午朱家花园、建水文庙、双龙桥，晚上在西门吃烧豆腐与汽锅鸡。</p>
+                </div>
+                <div class="tl-item">
+                  <div class="tl-day">D6 · 建水 → 昆明</div>
+                  <h4>动车两小时返程</h4>
+                  <p>上午逛临安古街与紫陶店，中午动车回昆明，结束行程。</p>
+                </div>
+              </div>
+            </div>
+            <div class="col-md-5">
+              <div class="route-overview" style="margin-top:0;">
+                <p><b style="color:#c1592f;">亮点</b></p>
+                <p>
+                  <span class="tag">青龙山日落</span><span class="tag">荷塘泛舟</span>
+                  <span class="tag">多依树日出</span><span class="tag">建水古城</span>
+                  <span class="tag">烧豆腐</span>
+                </p>
+                <p><b style="color:#c1592f;">住宿建议</b></p>
+                <p>普者黑住仙人洞村一带的民宿；元阳住新街镇或胜村，离观景台近，方便早起；建水住临安路附近。</p>
+                <p><b style="color:#c1592f;">三条提醒</b></p>
+                <p>1. 看日出要提前半小时占位，山上冷，冲锋衣必备。<br>
+                   2. 山路弯多雾大，不建议自驾，包车更稳。<br>
+                   3. 十一月至次年四月灌水期是梯田最好看的时候。</p>
+                <p style="margin-bottom:0;"><a href="guide.html">用行程规划算一版自己的 →</a></p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ========== 线路四：滇西 ========== -->
+        <div role="tabpanel" class="tab-pane fade" id="r4">
+          <div class="route-overview">
+            <div class="kv">
+              <div><b>天数</b><strong>5 天 4 晚</strong></div>
+              <div><b>主要交通</b><strong>飞机 + 包车</strong></div>
+              <div><b>海拔区间</b><strong>1 600 米左右</strong></div>
+              <div><b>强度</b><strong>轻松，适合秋冬</strong></div>
+            </div>
+          </div>
+          <div class="row">
+            <div class="col-md-7">
+              <div class="tl">
+                <div class="tl-item">
+                  <div class="tl-day">D1 · 昆明 → 腾冲</div>
+                  <h4>一小时飞机，住进侨乡</h4>
+                  <p>落地后直接到和顺古镇，傍晚在古镇外的稻田边散步，看火山轮廓与日落。</p>
+                </div>
+                <div class="tl-item">
+                  <div class="tl-day">D2 · 腾冲</div>
+                  <h4>火山与热海</h4>
+                  <p>上午火山地质公园爬小空山，下午热海看大滚锅，晚上在温泉里泡一小时。</p>
+                </div>
+                <div class="tl-item">
+                  <div class="tl-day">D3 · 腾冲</div>
+                  <h4>银杏村或北海湿地</h4>
+                  <p>十一月下旬到十二月去银杏村，其余月份走北海湿地踩草排，再补一趟国殇墓园。</p>
+                </div>
+                <div class="tl-item">
+                  <div class="tl-day">D4 · 腾冲 → 瑞丽</div>
+                  <h4>往边境去</h4>
+                  <p>车程约三小时。下午一寨两国与莫里热带雨林，晚上在瑞丽吃一顿傣味。</p>
+                </div>
+                <div class="tl-item">
+                  <div class="tl-day">D5 · 返程</div>
+                  <h4>芒市飞昆明</h4>
+                  <p>上午从瑞丽到芒市，参观勐焕大金塔后从芒市机场返程。</p>
+                </div>
+              </div>
+            </div>
+            <div class="col-md-5">
+              <div class="route-overview" style="margin-top:0;">
+                <p><b style="color:#c1592f;">亮点</b></p>
+                <p>
+                  <span class="tag">和顺古镇</span><span class="tag">火山热海</span>
+                  <span class="tag">银杏村</span><span class="tag">一寨两国</span>
+                </p>
+                <p><b style="color:#c1592f;">住宿建议</b></p>
+                <p>和顺古镇内的老宅客栈最有味道；瑞丽住市区，方便第二天赶路。</p>
+                <p><b style="color:#c1592f;">三条提醒</b></p>
+                <p>1. 十一月下旬至十二月是银杏季，房价会上浮。<br>
+                   2. 边境地区随身带身份证，配合检查。<br>
+                   3. 温泉不要空腹或酒后泡，每次不超过二十分钟。</p>
+                <p style="margin-bottom:0;"><a href="tips.html">出行贴士里还有更多细节 →</a></p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div><!-- /tab-content -->
+
+      <!-- ========== 四条线路对比 ========== -->
+      <div class="section-head" style="margin-top:64px;">
+        <span class="en">Compare</span>
+        <h2>四条线路怎么选</h2>
+        <div class="rule"></div>
+      </div>
+      <div class="table-responsive">
+        <table class="table compare-table">
+          <thead>
+            <tr>
+              <th>线路</th><th>天数</th><th>最佳季节</th><th>交通</th><th>适合谁</th><th>强度</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>滇西北</td><td>8 天</td><td>3–5 月、9–11 月</td><td>动车</td><td>第一次来云南</td><td>中等</td>
+            </tr>
+            <tr>
+              <td>滇南</td><td>5 天</td><td>11 月–次年 4 月</td><td>动车／飞机</td><td>想避寒、爱吃的</td><td>轻松</td>
+            </tr>
+            <tr>
+              <td>滇东南</td><td>6 天</td><td>11 月–次年 4 月</td><td>高铁＋包车</td><td>摄影、愿意早起</td><td>偏强</td>
+            </tr>
+            <tr>
+              <td>滇西</td><td>5 天</td><td>10 月–次年 1 月</td><td>飞机＋包车</td><td>秋冬短假、泡温泉</td><td>轻松</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p style="font-size:13px;color:#98a5a0;margin-top:12px;">以上天数按“不赶路”估算，含往返交通时间；车次、航班与门票以官方公告为准。</p>
+
+    </div>
+  </section>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="row">
+        <div class="col-md-4 col-sm-6">
+          <h4><span class="brand-mark" style="border-color:rgba(255,255,255,.5);color:#fff;">滇</span>云南旅游攻略</h4>
+          <p>线路、景点、美食与行程建议，都按“能走完”来排。</p>
+        </div>
+        <div class="col-md-3 col-sm-6">
+          <h4>页面</h4>
+          <ul>
+            <li><a href="index.html">首页</a></li>
+            <li><a href="spots.html">景点图鉴</a></li>
+            <li><a href="food.html">云南美食</a></li>
+          </ul>
+        </div>
+        <div class="col-md-3 col-sm-6">
+          <h4>继续</h4>
+          <ul>
+            <li><a href="guide.html">行程规划</a></li>
+            <li><a href="tips.html">出行贴士</a></li>
+            <li><a href="login.html">登录 / 注册</a></li>
+          </ul>
+        </div>
+        <div class="col-md-2 col-sm-6">
+          <h4>说明</h4>
+          <p style="font-size:13px;">资料整理自公开信息，出行前请再核对一次官方公告。</p>
+        </div>
+      </div>
+      <div class="foot-bottom">
+        &copy; <span data-year>2026</span> 云南旅游攻略
+        <span class="split">|</span> 网络应用开发 · 综合实验一
+        <span class="split">|</span> ooorange-t
+      </div>
+    </div>
+  </footer>
+
+  <script src="jquery.min.js"></script>
+  <script src="bootstrap.min.js"></script>
+  <script src="echarts.min.js"></script>
+  <script src="common.js"></script>
+</body>
+</html>

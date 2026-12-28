@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<!--
+  food.html —— 云南旅游攻略 · 云南美食
+  内容：十三种云南吃食，可按类别筛选、按关键词搜索，点卡片展开“怎么吃”。
+  技术：数据由 food.js 读取 food.json 后渲染；搜索与筛选为 JavaScript 实时交互。
+  作者：ooorange-t
+-->
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="云南美食十三味：过桥米线、汽锅鸡、野生菌、乳扇、鲜花饼、傣味烤鱼等，含吃法与推荐地点。">
+  <title>云南美食 · 云南旅游攻略</title>
+  <link rel="stylesheet" href="bootstrap.min.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <nav class="navbar navbar-default navbar-fixed-top site-nav">
+    <div class="container">
+      <div class="navbar-header">
+        <button type="button" class="navbar-toggle collapsed" data-toggle="collapse" data-target="#mainNav" aria-expanded="false">
+          <span class="sr-only">展开导航</span>
+          <span class="icon-bar"></span>
+          <span class="icon-bar"></span>
+          <span class="icon-bar"></span>
+        </button>
+        <a class="navbar-brand" href="index.html"><span class="brand-mark">滇</span>云南旅游攻略</a>
+      </div>
+      <div class="collapse navbar-collapse" id="mainNav">
+        <ul class="nav navbar-nav navbar-right" id="mainMenu">
+          <li data-page="index"><a href="index.html">首页</a></li>
+          <li data-page="routes"><a href="routes.html">经典线路</a></li>
+          <li data-page="spots"><a href="spots.html">景点图鉴</a></li>
+          <li data-page="food"><a href="food.html">云南美食</a></li>
+          <li data-page="guide"><a href="guide.html">行程规划</a></li>
+          <li data-page="tips"><a href="tips.html">出行贴士</a></li>
+          <li class="nav-auth"><a href="login.html">登录 / 注册</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <section class="page-band">
+    <div class="container">
+      <span class="en">Food</span>
+      <h1>云南美食 · 十三味</h1>
+      <p>云南的味道不是一种：一片火腿的咸香、一锅菌子的鲜、一碗米线的热、一条烤鱼的酸辣，各自成体系。</p>
+    </div>
+  </section>
+
+  <section class="section-tight">
+    <div class="container">
+
+      <div class="search-wrap">
+        <span class="icon">&#9906;</span>
+        <input type="text" id="foodSearch" placeholder="搜索：米线、菌子、傣味、火腿……" autocomplete="off">
+      </div>
+
+      <div class="text-center" id="foodFilter">
+        <span class="chip active" data-cat="all">全部</span>
+        <span class="chip" data-cat="米线主食">米线主食</span>
+        <span class="chip" data-cat="汤锅">汤锅</span>
+        <span class="chip" data-cat="小吃点心">小吃点心</span>
+        <span class="chip" data-cat="菌子">菌子</span>
+        <span class="chip" data-cat="傣味">傣味</span>
+        <span class="chip" data-cat="腌腊">腌腊</span>
+      </div>
+
+      <p class="result-count" id="foodCount">共 13 种</p>
+
+      <div class="row" id="foodList"></div>
+
+      <p class="empty-tip" id="foodEmpty" style="display:none;">没有找到对应的吃食，换个关键词试试，比如“米线”。</p>
+
+      <!-- 安全提醒：吃菌子季节必须强调 -->
+      <div class="photo-hint" style="margin-top:14px;border-color:#e8c4a8;">
+        <b>关于菌子：</b>六到九月是云南的野生菌季，也是每年中毒事件最集中的时候。只吃餐厅做熟的、认得的品种，见手青一类的菌子要煮足时间；市场上买来自己做的，风险最高。出现头晕、恶心要立刻就医，并保留菌样。
+      </div>
+
+      <div class="section-head" style="margin-top:56px;">
+        <span class="en">How to order</span>
+        <h2>一桌傣味怎么点</h2>
+        <div class="rule"></div>
+        <p>傣味讲究酸、辣、苦、鲜，一桌菜里要有一条烤的、一份糯的、一碗酸的汤。</p>
+      </div>
+      <div class="row">
+        <div class="col-md-4 col-sm-6" style="margin-bottom:20px;">
+          <div class="food-card">
+            <div class="han">烤</div>
+            <h3>一条烤的</h3>
+            <p>香茅草烤鱼或烤鸡，酸辣带柠檬草的香气，是傣味的主菜。鱼要选现烤的，皮才会脆。</p>
+          </div>
+        </div>
+        <div class="col-md-4 col-sm-6" style="margin-bottom:20px;">
+          <div class="food-card">
+            <div class="han">糯</div>
+            <h3>一份糯的</h3>
+            <p>菠萝饭或糯米饭，用来接住酸辣的冲击。傣族人吃糯米饭用手捏成小团，配菜汁一起入口。</p>
+          </div>
+        </div>
+        <div class="col-md-4 col-sm-6" style="margin-bottom:20px;">
+          <div class="food-card">
+            <div class="han">酸</div>
+            <h3>一碗酸的</h3>
+            <p>酸笋煮鱼或酸笋煮鸡，酸味来自发酵的笋，闻着冲、吃着开胃。第一次可以先点小份试试。</p>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="row">
+        <div class="col-md-4 col-sm-6">
+          <h4><span class="brand-mark" style="border-color:rgba(255,255,255,.5);color:#fff;">滇</span>云南旅游攻略</h4>
+          <p>吃是旅行的一半。这一页只写“怎么点、在哪吃”，不写“必吃榜”。</p>
+        </div>
+        <div class="col-md-3 col-sm-6">
+          <h4>页面</h4>
+          <ul>
+            <li><a href="index.html">首页</a></li>
+            <li><a href="routes.html">经典线路</a></li>
+            <li><a href="spots.html">景点图鉴</a></li>
+          </ul>
+        </div>
+        <div class="col-md-3 col-sm-6">
+          <h4>继续</h4>
+          <ul>
+            <li><a href="guide.html">行程规划</a></li>
+            <li><a href="tips.html">出行贴士</a></li>
+            <li><a href="login.html">登录 / 注册</a></li>
+          </ul>
+        </div>
+        <div class="col-md-2 col-sm-6">
+          <h4>说明</h4>
+          <p style="font-size:13px;">口味与店铺价格会变，以实地为准。</p>
+        </div>
+      </div>
+      <div class="foot-bottom">
+        &copy; <span data-year>2026</span> 云南旅游攻略
+        <span class="split">|</span> 网络应用开发 · 综合实验一
+        <span class="split">|</span> ooorange-t
+      </div>
+    </div>
+  </footer>
+
+  <script src="jquery.min.js"></script>
+  <script src="bootstrap.min.js"></script>
+  <script src="echarts.min.js"></script>
+  <script src="common.js"></script>
+  <script src="food.js"></script>
+</body>
+</html>

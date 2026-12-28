@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<!--
+  tips.html —— 云南旅游攻略 · 出行贴士
+  内容：高原、防晒、雨季、交通、穿搭、礼仪六类贴士（手风琴折叠），以及可勾选的行前清单（带进度条）。
+  技术：Bootstrap 折叠面板（collapse）提供展开交互，清单勾选与进度计算由 tips.js 完成。
+  作者：ooorange-t
+-->
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="云南出行贴士：高原反应、防晒、雨季路况、交通、穿搭与当地礼仪，附行前清单。">
+  <title>出行贴士 · 云南旅游攻略</title>
+  <link rel="stylesheet" href="bootstrap.min.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <nav class="navbar navbar-default navbar-fixed-top site-nav">
+    <div class="container">
+      <div class="navbar-header">
+        <button type="button" class="navbar-toggle collapsed" data-toggle="collapse" data-target="#mainNav" aria-expanded="false">
+          <span class="sr-only">展开导航</span>
+          <span class="icon-bar"></span>
+          <span class="icon-bar"></span>
+          <span class="icon-bar"></span>
+        </button>
+        <a class="navbar-brand" href="index.html"><span class="brand-mark">滇</span>云南旅游攻略</a>
+      </div>
+      <div class="collapse navbar-collapse" id="mainNav">
+        <ul class="nav navbar-nav navbar-right" id="mainMenu">
+          <li data-page="index"><a href="index.html">首页</a></li>
+          <li data-page="routes"><a href="routes.html">经典线路</a></li>
+          <li data-page="spots"><a href="spots.html">景点图鉴</a></li>
+          <li data-page="food"><a href="food.html">云南美食</a></li>
+          <li data-page="guide"><a href="guide.html">行程规划</a></li>
+          <li data-page="tips"><a href="tips.html">出行贴士</a></li>
+          <li class="nav-auth"><a href="login.html">登录 / 注册</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <section class="page-band">
+    <div class="container">
+      <span class="en">Tips</span>
+      <h1>出行贴士 · 六件事</h1>
+      <p>云南的麻烦大多不在景点，而在海拔、紫外线、雨季的路和一天四季的温差。点开每一条看具体做法。</p>
+    </div>
+  </section>
+
+  <section class="section-tight">
+    <div class="container">
+      <div class="row">
+
+        <!-- ============ 左：六类贴士 ============ -->
+        <div class="col-md-7">
+          <div class="panel-group site-accordion" id="tipGroup" role="tablist" aria-multiselectable="true">
+
+            <div class="panel">
+              <div class="panel-heading" role="tab" id="h1">
+                <h4 class="panel-title">
+                  <a role="button" data-toggle="collapse" data-parent="#tipGroup" href="#p1" aria-expanded="true" aria-controls="p1">01　高原反应：什么高度要开始小心</a>
+                </h4>
+              </div>
+              <div id="p1" class="panel-collapse collapse in" role="tabpanel" aria-labelledby="h1">
+                <div class="panel-body">
+                  <p>昆明 1 890 米、大理 1 972 米，绝大多数人没有感觉；丽江 2 416 米开始有人睡不好；香格里拉 3 300 米、玉龙雪山 4 506 米是真正需要留意的两处。</p>
+                  <ul>
+                    <li>到高海拔的第一晚不喝酒、不洗澡、不剧烈运动，睡眠比什么都重要。</li>
+                    <li>上台阶、爬坡时有意识地放慢，走三步停一停，比硬撑有效。</li>
+                    <li>氧气罐按需买，不必人手一瓶；真正难受时下撤比吸氧有效。</li>
+                    <li>有心脏病、高血压、重感冒的人，不要上玉龙雪山和普达措。</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+
+            <div class="panel">
+              <div class="panel-heading" role="tab" id="h2">
+                <h4 class="panel-title">
+                  <a class="collapsed" role="button" data-toggle="collapse" data-parent="#tipGroup" href="#p2" aria-expanded="false" aria-controls="p2">02　防晒与干燥：一天晒黑一个色号</a>
+                </h4>
+              </div>
+              <div id="p2" class="panel-collapse collapse" role="tabpanel" aria-labelledby="h2">
+                <div class="panel-body">
+                  <ul>
+                    <li>高原紫外线比平原强得多，晴天也要涂防晒，帽子、墨镜、薄长袖比遮阳伞实用。</li>
+                    <li>嘴唇干裂是常见问题，带一支润唇膏，比多喝水更直接。</li>
+                    <li>早晚温差常有一二十度，一天里可能要穿脱三次外套，洋葱式穿衣最省事。</li>
+                    <li>版纳湿热，防晒与驱蚊要同时做，长袖薄衫比短裤更防蚊。</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+
+            <div class="panel">
+              <div class="panel-heading" role="tab" id="h3">
+                <h4 class="panel-title">
+                  <a class="collapsed" role="button" data-toggle="collapse" data-parent="#tipGroup" href="#p3" aria-expanded="false" aria-controls="p3">03　雨季与路况：六到九月的现实</a>
+                </h4>
+              </div>
+              <div id="p3" class="panel-collapse collapse" role="tabpanel" aria-labelledby="h3">
+                <div class="panel-body">
+                  <ul>
+                    <li>雨季多为午后阵雨，上午赶路、下午进城，是比较好用的安排。</li>
+                    <li>山区（元阳、泸沽湖、德钦方向）可能塌方或临时封路，出发前问一次客栈老板或司机。</li>
+                    <li>雨季云雾大，雪山、梯田的能见度靠运气，重要观景安排留一天机动。</li>
+                    <li>雨具带轻便雨衣，伞在山上风大时不好用。</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+
+            <div class="panel">
+              <div class="panel-heading" role="tab" id="h4">
+                <h4 class="panel-title">
+                  <a class="collapsed" role="button" data-toggle="collapse" data-parent="#tipGroup" href="#p4" aria-expanded="false" aria-controls="p4">04　交通与车次：动车能到哪</a>
+                </h4>
+              </div>
+              <div id="p4" class="panel-collapse collapse" role="tabpanel" aria-labelledby="h4">
+                <div class="panel-body">
+                  <ul>
+                    <li>昆明 → 大理约 2 小时，大理 → 丽江约 1 小时，丽江 → 香格里拉约 1.5 小时，都是动车。</li>
+                    <li>昆明 → 西双版纳走中老铁路，约 3 小时；版纳机场直飞城市不多，多数人回昆明中转。</li>
+                    <li>元阳、泸沽湖、腾冲部分路段没有铁路，包车比自驾省心，山路夜间不要赶。</li>
+                    <li>车次与航班会调整，出行前用官方渠道再核对一次。</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+
+            <div class="panel">
+              <div class="panel-heading" role="tab" id="h5">
+                <h4 class="panel-title">
+                  <a class="collapsed" role="button" data-toggle="collapse" data-parent="#tipGroup" href="#p5" aria-expanded="false" aria-controls="p5">05　穿搭与装备：一双鞋决定体验</a>
+                </h4>
+              </div>
+              <div id="p5" class="panel-collapse collapse" role="tabpanel" aria-labelledby="h5">
+                <div class="panel-body">
+                  <ul>
+                    <li>古城全是石板路和台阶，软底、防滑的鞋比好看重要。</li>
+                    <li>冲锋衣（或防风外套）在雪山与普达措最实用，比厚羽绒灵活。</li>
+                    <li>背包里常备：水、纸巾、充电宝、常用药、一件薄外套。</li>
+                    <li>住客栈记得问有没有电热毯与加湿器，高原夜里又冷又干。</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+
+            <div class="panel">
+              <div class="panel-heading" role="tab" id="h6">
+                <h4 class="panel-title">
+                  <a class="collapsed" role="button" data-toggle="collapse" data-parent="#tipGroup" href="#p6" aria-expanded="false" aria-controls="p6">06　礼仪与禁忌：进寺庙和进村寨</a>
+                </h4>
+              </div>
+              <div id="p6" class="panel-collapse collapse" role="tabpanel" aria-labelledby="h6">
+                <div class="panel-body">
+                  <ul>
+                    <li>进佛寺脱鞋、衣着过膝，不踩门槛，不背对佛像拍照。</li>
+                    <li>转经筒、玛尼堆按顺时针方向，不要跨越经幡和法器。</li>
+                    <li>拍当地人先征得同意，尤其是老人和孩子；有的村寨忌讳拍祭祀场所。</li>
+                    <li>傣族村寨进屋要脱鞋，不要摸小孩的头，不随意进入卧室。</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- ============ 右：行前清单 ============ -->
+        <div class="col-md-5">
+          <div class="check-card">
+            <h3>行前清单</h3>
+            <p style="font-size:13px;color:#8b9891;margin-bottom:10px;">出发前一晚，逐项勾一遍。勾选状态只保存在当前页面，刷新会重置。</p>
+
+            <div class="progress-wrap">
+              <div class="progress">
+                <div class="progress-bar" id="checkBar" role="progressbar" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100" style="width:0%;"></div>
+              </div>
+              <p class="progress-text">已准备 <strong id="checkNum">0</strong> / 12 项</p>
+            </div>
+
+            <div id="checkList">
+              <label class="check-item"><input type="checkbox" value="1"><span>身份证（住店、乘车、边境检查都要用）</span></label>
+              <label class="check-item"><input type="checkbox" value="2"><span>学生证等优惠证件（部分景区有折扣）</span></label>
+              <label class="check-item"><input type="checkbox" value="3"><span>防晒霜、墨镜、遮阳帽</span></label>
+              <label class="check-item"><input type="checkbox" value="4"><span>润唇膏与保湿面霜</span></label>
+              <label class="check-item"><input type="checkbox" value="5"><span>冲锋衣或防风外套（雪山、普达措必备）</span></label>
+              <label class="check-item"><input type="checkbox" value="6"><span>软底防滑的鞋（古城石板路很费脚）</span></label>
+              <label class="check-item"><input type="checkbox" value="7"><span>常用药：肠胃药、感冒药、晕车药、创可贴</span></label>
+              <label class="check-item"><input type="checkbox" value="8"><span>充电宝与数据线（低温下电量掉得快）</span></label>
+              <label class="check-item"><input type="checkbox" value="9"><span>轻便雨衣（雨季比伞好用）</span></label>
+              <label class="check-item"><input type="checkbox" value="10"><span>少量现金（村寨与小摊可能不能扫码）</span></label>
+              <label class="check-item"><input type="checkbox" value="11"><span>车票、机票与住宿的截图，存到手机相册</span></label>
+              <label class="check-item"><input type="checkbox" value="12"><span>客栈与包车司机的联系方式</span></label>
+            </div>
+
+            <p style="margin:16px 0 0;">
+              <button type="button" class="btn btn-default btn-sm" id="checkReset" style="border-radius:2px;font-size:13px;">全部清空</button>
+              <span id="checkDone" style="font-size:13px;color:#1d5c50;margin-left:10px;display:none;">全部准备好了，出发。</span>
+            </p>
+          </div>
+
+          <div class="check-card" style="margin-top:20px;">
+            <h3>三条最容易被忽略的事</h3>
+            <p style="font-size:14px;color:#4d5b56;line-height:1.95;margin:0;">
+              <b style="color:#c1592f;">一</b>　古城里的客栈多为木质结构，怕吵要提前问隔音。<br>
+              <b style="color:#c1592f;">二</b>　玉龙雪山大索道要按时段进，迟到可能不放行。<br>
+              <b style="color:#c1592f;">三</b>　边境地区（瑞丽、泸沽湖部分路段）随身带身份证。
+            </p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="row">
+        <div class="col-md-4 col-sm-6">
+          <h4><span class="brand-mark" style="border-color:rgba(255,255,255,.5);color:#fff;">滇</span>云南旅游攻略</h4>
+          <p>把麻烦想在前面，剩下的时间才用来玩。</p>
+        </div>
+        <div class="col-md-3 col-sm-6">
+          <h4>页面</h4>
+          <ul>
+            <li><a href="index.html">首页</a></li>
+            <li><a href="routes.html">经典线路</a></li>
+            <li><a href="spots.html">景点图鉴</a></li>
+          </ul>
+        </div>
+        <div class="col-md-3 col-sm-6">
+          <h4>继续</h4>
+          <ul>
+            <li><a href="food.html">云南美食</a></li>
+            <li><a href="guide.html">行程规划</a></li>
+            <li><a href="login.html">登录 / 注册</a></li>
+          </ul>
+        </div>
+        <div class="col-md-2 col-sm-6">
+          <h4>说明</h4>
+          <p style="font-size:13px;">身体不适请以医生意见为准，本页只作准备参考。</p>
+        </div>
+      </div>
+      <div class="foot-bottom">
+        &copy; <span data-year>2026</span> 云南旅游攻略
+        <span class="split">|</span> 网络应用开发 · 综合实验一
+        <span class="split">|</span> ooorange-t
+      </div>
+    </div>
+  </footer>
+
+  <script src="jquery.min.js"></script>
+  <script src="bootstrap.min.js"></script>
+  <script src="echarts.min.js"></script>
+  <script src="common.js"></script>
+  <script src="tips.js"></script>
+</body>
+</html>

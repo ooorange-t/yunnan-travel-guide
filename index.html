@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<!--
+  index.html —— 云南旅游攻略 · 首页
+  内容：站点介绍、四大片区、本站用户统计（ECharts 读 users.json）、
+        出行季节、推荐线路入口。
+  技术：HTML 结构 + style.css 统一样式 + Bootstrap 栅格 + ECharts 图表 + JavaScript 交互。
+  作者：ooorange-t
+-->
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="云南旅游攻略：线路、景点、美食、行程规划与出行贴士。">
+  <title>云南旅游攻略 · 首页</title>
+  <link rel="stylesheet" href="bootstrap.min.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ============ 导航栏（全站统一，各页面完全相同） ============ -->
+  <nav class="navbar navbar-default navbar-fixed-top site-nav">
+    <div class="container">
+      <div class="navbar-header">
+        <button type="button" class="navbar-toggle collapsed" data-toggle="collapse" data-target="#mainNav" aria-expanded="false">
+          <span class="sr-only">展开导航</span>
+          <span class="icon-bar"></span>
+          <span class="icon-bar"></span>
+          <span class="icon-bar"></span>
+        </button>
+        <a class="navbar-brand" href="index.html"><span class="brand-mark">滇</span>云南旅游攻略</a>
+      </div>
+      <div class="collapse navbar-collapse" id="mainNav">
+        <ul class="nav navbar-nav navbar-right" id="mainMenu">
+          <li data-page="index"><a href="index.html">首页</a></li>
+          <li data-page="routes"><a href="routes.html">经典线路</a></li>
+          <li data-page="spots"><a href="spots.html">景点图鉴</a></li>
+          <li data-page="food"><a href="food.html">云南美食</a></li>
+          <li data-page="guide"><a href="guide.html">行程规划</a></li>
+          <li data-page="tips"><a href="tips.html">出行贴士</a></li>
+          <li class="nav-auth"><a href="login.html">登录 / 注册</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ============ 首屏大图 ============ -->
+  <header class="hero">
+    <div class="container hero-inner">
+      <div class="row">
+        <div class="col-md-8 col-sm-11">
+          <p class="hero-eyebrow">Yunnan Travel Guide · 2026</p>
+          <h1>云南，<br>一次走不完的地方</h1>
+          <p class="lead-text">
+            从滇池的冬天到梅里的雪线，从大理的风到版纳的雨。
+            这里把云南拆成三条能走完的线路、九个值得停下的地方，
+            以及一份按天数算得出来的行程建议。
+          </p>
+          <div class="hero-stats">
+            <div class="hero-stat"><b>16<i>个</i></b><span>州市</span></div>
+            <div class="hero-stat"><b>25<i>个</i></b><span>世居少数民族</span></div>
+            <div class="hero-stat"><b>6 740<i>米</i></b><span>最高海拔</span></div>
+            <div class="hero-stat"><b>9<i>处</i></b><span>精选景点</span></div>
+          </div>
+          <p style="margin-top:34px;">
+            <a href="routes.html" class="btn-jade" role="button">看经典线路</a>
+            <a href="guide.html" class="btn-line" role="button" style="margin-left:10px;">算我的行程</a>
+          </p>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ============ 一、为什么是云南 ============ -->
+  <section class="section">
+    <div class="container">
+      <div class="section-head">
+        <span class="en">Why Yunnan</span>
+        <h2>一个省，四种完全不同的旅行</h2>
+        <div class="rule"></div>
+        <p>云南的面积相当于两个江苏，海拔从 76 米的河口一直抬到 6 740 米的卡瓦格博。所以“去云南玩几天”这个问题，先要回答去哪一半。</p>
+      </div>
+
+      <div class="row">
+        <div class="col-md-3 col-sm-6" style="margin-bottom:24px;">
+          <div class="region-card">
+            <span class="no">01 / 滇中</span>
+            <h3>昆明</h3>
+            <p class="sub">Kunming</p>
+            <p>落地第一站。石林的石头、翠湖的红嘴鸥、斗南的花市，都在这座城里或一小时车程内。</p>
+            <p class="meta">建议停留 1–2 天 · 海拔 1 890 米</p>
+          </div>
+        </div>
+        <div class="col-md-3 col-sm-6" style="margin-bottom:24px;">
+          <div class="region-card">
+            <span class="no">02 / 滇西</span>
+            <h3>大理</h3>
+            <p class="sub">Dali</p>
+            <p>苍山十九峰夹着一片洱海。古城、喜洲、双廊各有各的安静，环湖骑行是这里最好的打开方式。</p>
+            <p class="meta">建议停留 2–3 天 · 海拔 1 972 米</p>
+          </div>
+        </div>
+        <div class="col-md-3 col-sm-6" style="margin-bottom:24px;">
+          <div class="region-card">
+            <span class="no">03 / 滇西北</span>
+            <h3>丽江</h3>
+            <p class="sub">Lijiang</p>
+            <p>大研与束河两座古城，加上一座玉龙雪山。这里是很多人第一次上高原的地方。</p>
+            <p class="meta">建议停留 2–3 天 · 海拔 2 416 米</p>
+          </div>
+        </div>
+        <div class="col-md-3 col-sm-6" style="margin-bottom:24px;">
+          <div class="region-card">
+            <span class="no">04 / 滇西北</span>
+            <h3>香格里拉</h3>
+            <p class="sub">Shangri-La</p>
+            <p>普达措的湖、松赞林寺的金顶、独克宗的长转经筒。海拔 3 300 米，节奏要慢下来。</p>
+            <p class="meta">建议停留 2 天 · 海拔 3 300 米</p>
+          </div>
+        </div>
+      </div>
+
+      <p style="text-align:center;color:#8b9891;font-size:13.5px;margin-top:6px;">
+        另有西双版纳的雨林与傣味、红河的梯田与建水古城、腾冲的火山与银杏，都收在
+        <a href="routes.html">经典线路</a> 里。
+      </p>
+    </div>
+  </section>
+
+  <!-- ============ 二、本站用户统计（ECharts） ============ -->
+  <section class="section section-alt" id="stats">
+    <div class="container">
+      <div class="section-head">
+        <span class="en">Site Statistics</span>
+        <h2>本站用户统计</h2>
+        <div class="rule"></div>
+        <p>下面的图表由 JavaScript 读取 data 文件夹中的 users.json 后，用 ECharts 绘制，数值与数据文件完全一致。</p>
+      </div>
+
+      <!-- 汇总数字：由 home.js 从 users.json 的 summary 读取后填入 -->
+      <p class="stats-text">
+        注册用户共 <strong id="statTotal">36</strong> 人，今日新增 <strong id="statToday">3</strong> 人，本周活跃 <strong id="statActive">21</strong> 人
+        <br><em>数据来源：users.json</em>
+      </p>
+
+      <div class="row">
+        <div class="col-md-4 col-sm-12" style="margin-bottom:24px;">
+          <div class="chart-box">
+            <div id="chart1" class="chart"></div>
+            <p class="chart-note">图表 1 · 柱状图 · 数据 byGroup</p>
+          </div>
+        </div>
+        <div class="col-md-4 col-sm-12" style="margin-bottom:24px;">
+          <div class="chart-box">
+            <div id="chart2" class="chart"></div>
+            <p class="chart-note">图表 2 · 折线图 · 数据 byDay</p>
+          </div>
+        </div>
+        <div class="col-md-4 col-sm-12" style="margin-bottom:24px;">
+          <div class="chart-box">
+            <div id="chart3" class="chart"></div>
+            <p class="chart-note">图表 3 · 饼图 · 数据 byStatus</p>
+          </div>
+        </div>
+      </div>
+
+      <p id="chartWarn" style="display:none;text-align:center;color:#b23b2e;font-size:14px;margin-top:10px;">
+        图表没有显示出来：请用 VS Code 的 Live Server 打开本站（http 地址），双击打开的 file 地址无法读取本地 JSON 文件。
+      </p>
+    </div>
+  </section>
+
+  <!-- ============ 三、什么时候去 ============ -->
+  <section class="section">
+    <div class="container">
+      <div class="section-head">
+        <span class="en">Best Season</span>
+        <h2>什么时候去</h2>
+        <div class="rule"></div>
+        <p>点一下月份，看这个月适合去云南的哪一片。</p>
+      </div>
+
+      <div class="row">
+        <div class="col-md-10 col-md-offset-1">
+          <!-- 12 个月份格子，点击后由 home.js 显示对应建议 -->
+          <div class="season-bar" id="seasonBar">
+            <div class="season-cell s1" data-month="1"><b>1 月</b><span>干季</span><i class="dot"></i></div>
+            <div class="season-cell s1" data-month="2"><b>2 月</b><span>晴朗</span><i class="dot"></i></div>
+            <div class="season-cell s1" data-month="3"><b>3 月</b><span>花季</span><i class="dot"></i></div>
+            <div class="season-cell s1" data-month="4"><b>4 月</b><span>风大</span><i class="dot"></i></div>
+            <div class="season-cell s1" data-month="5"><b>5 月</b><span>初夏</span><i class="dot"></i></div>
+            <div class="season-cell s2" data-month="6"><b>6 月</b><span>入雨</span><i class="dot"></i></div>
+            <div class="season-cell s3" data-month="7"><b>7 月</b><span>雨季</span><i class="dot"></i></div>
+            <div class="season-cell s3" data-month="8"><b>8 月</b><span>雨季</span><i class="dot"></i></div>
+            <div class="season-cell s2" data-month="9"><b>9 月</b><span>雨末</span><i class="dot"></i></div>
+            <div class="season-cell s1" data-month="10"><b>10 月</b><span>秋高</span><i class="dot"></i></div>
+            <div class="season-cell s1" data-month="11"><b>11 月</b><span>银杏</span><i class="dot"></i></div>
+            <div class="season-cell s1" data-month="12"><b>12 月</b><span>雪山</span><i class="dot"></i></div>
+          </div>
+          <div class="season-tip" id="seasonTip">
+            <b>提示：</b>点击任意月份查看当月建议。深绿为最舒服的月份，金黄为可以走但要带雨具，灰色为雨季或人流高峰。
+          </div>
+          <p style="text-align:center;margin-top:20px;font-size:13px;color:#98a5a0;">
+            图例：<span style="color:#1d5c50;">● 最佳</span>　<span style="color:#c9a227;">● 尚可</span>　<span style="color:#b0b8b4;">● 雨季 / 人多</span>
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 四、推荐线路 ============ -->
+  <section class="section section-paper">
+    <div class="container">
+      <div class="section-head">
+        <span class="en">Routes</span>
+        <h2>三条能走完的线路</h2>
+        <div class="rule"></div>
+        <p>每一条都按“几天能走完”来排，不是把所有景点塞进一张地图。</p>
+      </div>
+
+      <div class="row">
+        <div class="col-md-10 col-md-offset-1">
+          <div class="route-item">
+            <div class="days"><b>8</b><span>天</span></div>
+            <div class="body">
+              <h3>滇西北经典线：昆明 — 大理 — 丽江 — 香格里拉</h3>
+              <p>第一次来云南最稳的一条。动车串起三座城，海拔一路缓升，最后在普达措收尾。</p>
+              <span class="tag">动车串联</span><span class="tag">适合首次</span><span class="tag">海拔渐升</span>
+              <a href="routes.html" class="more">查看逐日安排 →</a>
+            </div>
+          </div>
+          <div class="route-item">
+            <div class="days"><b>5</b><span>天</span></div>
+            <div class="body">
+              <h3>滇南热带线：昆明 — 西双版纳</h3>
+              <p>中老铁路三小时到景洪。雨林、佛寺、夜市与傣味，冬天来最舒服。</p>
+              <span class="tag">动车／飞机</span><span class="tag">避寒</span><span class="tag">美食密集</span>
+              <a href="routes.html" class="more">查看逐日安排 →</a>
+            </div>
+          </div>
+          <div class="route-item">
+            <div class="days"><b>6</b><span>天</span></div>
+            <div class="body">
+              <h3>滇东南摄影线：普者黑 — 元阳 — 建水</h3>
+              <p>日出、云海、梯田和一座活着的古城。适合愿意为一张照片早起的人。</p>
+              <span class="tag">包车</span><span class="tag">梯田日出</span><span class="tag">古城慢住</span>
+              <a href="routes.html" class="more">查看逐日安排 →</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <p style="text-align:center;margin-top:34px;">
+        <a href="guide.html" class="btn-jade" role="button">不确定几天？用行程规划试算</a>
+      </p>
+    </div>
+  </section>
+
+  <!-- ============ 页脚（全站统一） ============ -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="row">
+        <div class="col-md-4 col-sm-6">
+          <h4><span class="brand-mark" style="border-color:rgba(255,255,255,.5);color:#fff;">滇</span>云南旅游攻略</h4>
+          <p>一个用 HTML、CSS、JavaScript 和 Bootstrap、ECharts 做成的云南旅行参考站。线路、景点、美食与行程建议都来自公开资料与个人整理。</p>
+        </div>
+        <div class="col-md-3 col-sm-6">
+          <h4>页面</h4>
+          <ul>
+            <li><a href="index.html">首页</a></li>
+            <li><a href="routes.html">经典线路</a></li>
+            <li><a href="spots.html">景点图鉴</a></li>
+            <li><a href="food.html">云南美食</a></li>
+          </ul>
+        </div>
+        <div class="col-md-3 col-sm-6">
+          <h4>继续</h4>
+          <ul>
+            <li><a href="guide.html">行程规划</a></li>
+            <li><a href="tips.html">出行贴士</a></li>
+            <li><a href="login.html">登录 / 注册</a></li>
+          </ul>
+        </div>
+        <div class="col-md-2 col-sm-6">
+          <h4>说明</h4>
+          <p style="font-size:13px;">海拔、车程与开放时间以景区和铁路部门最新公告为准。</p>
+        </div>
+      </div>
+      <div class="foot-bottom">
+        &copy; <span data-year>2026</span> 云南旅游攻略
+        <span class="split">|</span> 网络应用开发 · 综合实验一
+        <span class="split">|</span> ooorange-t
+      </div>
+    </div>
+  </footer>
+
+  <!-- ============ 脚本：顺序不能乱（jQuery 必须在 Bootstrap 之前） ============ -->
+  <script src="jquery.min.js"></script>
+  <script src="bootstrap.min.js"></script>
+  <script src="echarts.min.js"></script>
+  <script src="common.js"></script>
+  <script src="home.js"></script>
+</body>
+</html>

@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<!--
+  guide.html —— 云南旅游攻略 · 行程规划
+  内容：填出行月份、天数、偏好与预算档，由 JavaScript 现算一条线路、逐日安排与预算区间。
+  技术：表单取值 + 条件判断 + 字符串拼接生成结果（本站交互最重的一页）。
+  作者：ooorange-t
+-->
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="按月份、天数、偏好和预算，生成一条属于自己的云南行程。">
+  <title>行程规划 · 云南旅游攻略</title>
+  <link rel="stylesheet" href="bootstrap.min.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <nav class="navbar navbar-default navbar-fixed-top site-nav">
+    <div class="container">
+      <div class="navbar-header">
+        <button type="button" class="navbar-toggle collapsed" data-toggle="collapse" data-target="#mainNav" aria-expanded="false">
+          <span class="sr-only">展开导航</span>
+          <span class="icon-bar"></span>
+          <span class="icon-bar"></span>
+          <span class="icon-bar"></span>
+        </button>
+        <a class="navbar-brand" href="index.html"><span class="brand-mark">滇</span>云南旅游攻略</a>
+      </div>
+      <div class="collapse navbar-collapse" id="mainNav">
+        <ul class="nav navbar-nav navbar-right" id="mainMenu">
+          <li data-page="index"><a href="index.html">首页</a></li>
+          <li data-page="routes"><a href="routes.html">经典线路</a></li>
+          <li data-page="spots"><a href="spots.html">景点图鉴</a></li>
+          <li data-page="food"><a href="food.html">云南美食</a></li>
+          <li data-page="guide"><a href="guide.html">行程规划</a></li>
+          <li data-page="tips"><a href="tips.html">出行贴士</a></li>
+          <li class="nav-auth"><a href="login.html">登录 / 注册</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <section class="page-band">
+    <div class="container">
+      <span class="en">Planner</span>
+      <h1>行程规划 · 算一条自己的</h1>
+      <p>这里的建议不是随机生成：先按你的偏好挑方向，再按天数拼接逐日安排，最后按档位估算人均花费。</p>
+    </div>
+  </section>
+
+  <section class="section-tight">
+    <div class="container">
+      <div class="row">
+
+        <!-- ============ 左：表单 ============ -->
+        <div class="col-md-4">
+          <form class="plan-form" id="planForm" novalidate>
+            <div class="form-group">
+              <label for="month">出发月份</label>
+              <select class="form-control" id="month">
+                <option value="1">1 月 · 干季</option>
+                <option value="2">2 月 · 春节前后</option>
+                <option value="3">3 月 · 花期</option>
+                <option value="4">4 月 · 泼水节</option>
+                <option value="5">5 月 · 雨季前</option>
+                <option value="6">6 月 · 菌子季</option>
+                <option value="7" selected>7 月 · 雨季</option>
+                <option value="8">8 月 · 暑假</option>
+                <option value="9">9 月 · 稻黄</option>
+                <option value="10">10 月 · 秋高气爽</option>
+                <option value="11">11 月 · 银杏</option>
+                <option value="12">12 月 · 雪山</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="days">在云南停留几天</label>
+              <input type="number" class="form-control" id="days" value="7" min="3" max="15" step="1">
+              <p style="font-size:12px;color:#a8b3ae;margin:6px 0 0;">可填 3 到 15 天，不含往返云南的飞行时间。</p>
+            </div>
+
+            <div class="form-group">
+              <label>最想要的是什么（可多选）</label>
+              <div class="pref-box" id="prefBox">
+                <label class="on"><input type="checkbox" value="自然风光" checked><span>自然风光</span></label>
+                <label><input type="checkbox" value="古城人文"><span>古城人文</span></label>
+                <label><input type="checkbox" value="美食"><span>美食</span></label>
+                <label><input type="checkbox" value="摄影"><span>摄影</span></label>
+                <label><input type="checkbox" value="徒步"><span>徒步</span></label>
+                <label><input type="checkbox" value="亲子"><span>带老人小孩</span></label>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label>预算档位（人均每天，不含往返机票）</label>
+              <select class="form-control" id="budget">
+                <option value="经济">经济 · 客栈标间、公共交通</option>
+                <option value="舒适" selected>舒适 · 精品客栈、偶尔包车</option>
+                <option value="深度">深度 · 好酒店、全程包车</option>
+              </select>
+            </div>
+
+            <p id="formErr" style="display:none;color:#b23b2e;font-size:13px;">天数请填写 3 到 15 之间的整数。</p>
+
+            <button type="submit" class="btn-jade" style="width:100%;">生成我的行程</button>
+            <button type="button" class="btn btn-link" id="resetBtn" style="width:100%;color:#8b9891;margin-top:6px;">恢复默认</button>
+          </form>
+        </div>
+
+        <!-- ============ 右：结果 ============ -->
+        <div class="col-md-8">
+          <div class="plan-result" id="planResult">
+            <div class="plan-empty">
+              <span class="big">滇</span>
+              左边填好四项，点“生成我的行程”。<br>
+              结果会给出方向、逐日安排、预算区间和三条提醒。
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <p style="font-size:13px;color:#98a5a0;margin-top:26px;">
+        说明：预算区间按“住一晚、吃三顿、当地交通与门票”的日均花费估算，含省内大交通，不含往返云南的机票；实际价格淡旺季差别较大，仅供参考。
+      </p>
+    </div>
+  </section>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="row">
+        <div class="col-md-4 col-sm-6">
+          <h4><span class="brand-mark" style="border-color:rgba(255,255,255,.5);color:#fff;">滇</span>云南旅游攻略</h4>
+          <p>先定方向，再排天数，最后算钱。三步走完，行程就不会散。</p>
+        </div>
+        <div class="col-md-3 col-sm-6">
+          <h4>页面</h4>
+          <ul>
+            <li><a href="index.html">首页</a></li>
+            <li><a href="routes.html">经典线路</a></li>
+            <li><a href="spots.html">景点图鉴</a></li>
+          </ul>
+        </div>
+        <div class="col-md-3 col-sm-6">
+          <h4>继续</h4>
+          <ul>
+            <li><a href="food.html">云南美食</a></li>
+            <li><a href="tips.html">出行贴士</a></li>
+            <li><a href="login.html">登录 / 注册</a></li>
+          </ul>
+        </div>
+        <div class="col-md-2 col-sm-6">
+          <h4>说明</h4>
+          <p style="font-size:13px;">结果由页面脚本现算，不保存任何填写内容。</p>
+        </div>
+      </div>
+      <div class="foot-bottom">
+        &copy; <span data-year>2026</span> 云南旅游攻略
+        <span class="split">|</span> 网络应用开发 · 综合实验一
+        <span class="split">|</span> ooorange-t
+      </div>
+    </div>
+  </footer>
+
+  <script src="jquery.min.js"></script>
+  <script src="bootstrap.min.js"></script>
+  <script src="echarts.min.js"></script>
+  <script src="common.js"></script>
+  <script src="guide.js"></script>
+</body>
+</html>
