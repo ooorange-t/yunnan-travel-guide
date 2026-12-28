@@ -3,8 +3,9 @@
   功能：
     1. 用 fetch 读取 users.json，把 summary 的三个数字填到图表上方；
     2. 用 ECharts 画三张图：柱状图（byGroup）、折线图（byDay）、饼图（byStatus）；
-    3. 月份条点击后显示当月出行建议（页面上的一处小交互）；
-    4. 窗口尺寸变化时重绘图表，避免窄屏下图表被压扁。
+    3. 读取 tourism.json，画 2025 年各月游客量的柱线组合图，并渲染官方口径小卡；
+    4. 月份条点击后显示当月出行建议（页面上的一处小交互）；
+    5. 窗口尺寸变化时重绘图表，避免窄屏下图表被压扁。
   说明：读取数据必须通过 http 地址（VS Code 的 Live Server），双击打开的 file 地址读不到 JSON。
   作者：ooorange-t
 */
@@ -135,6 +136,135 @@
     charts.push(chart);
   }
 
+  /* ---------- 图表 4：柱线组合图 · 2025 年各月游客量（tourism.json） ---------- */
+  function daysInMonth(year, month) {
+    return new Date(year, month, 0).getDate();
+  }
+
+  function drawMonth(data) {
+    var el = document.getElementById("chartMonth");
+    if (!el || !data.months || !data.months.length) { return; }
+
+    var year = data.year || 2025;
+    var names = [];
+    var values = [];
+    var daily = [];
+    for (var i = 0; i < data.months.length; i++) {
+      var m = data.months[i];
+      names.push(m.m + " 月");
+      values.push(m.v);
+      daily.push(Math.round(m.v / daysInMonth(year, m.m) * 10) / 10);
+    }
+
+    var chart = echarts.init(el);
+    chart.setOption({
+      color: ["#1d5c50", "#c1592f"],
+      title: baseTitle(year + " 年云南各月接待游客量（万人次）"),
+      tooltip: {
+        trigger: "axis",
+        axisPointer: { type: "shadow" },
+        formatter: function (params) {
+          var idx = params[0].dataIndex;
+          var m = data.months[idx];
+          return "<b>" + m.m + " 月</b>　" + m.tag
+               + "<br/>接待游客约 " + YN.formatNum(m.v) + " 万人次"
+               + "<br/>日均约 " + daily[idx] + " 万人次";
+        }
+      },
+      legend: { bottom: 2, icon: "circle", itemWidth: 8, textStyle: { color: "#6f7f79", fontSize: 11 } },
+      grid: { left: 12, right: 24, top: 56, bottom: 46, containLabel: true },
+      xAxis: {
+        type: "category",
+        data: names,
+        axisTick: { show: false },
+        axisLine: { lineStyle: { color: "#d8d0c1" } },
+        axisLabel: { color: "#6f7f79", fontSize: 11, interval: 0 },
+        splitLine: { show: false }
+      },
+      yAxis: [
+        {
+          type: "value",
+          name: "万人次",
+          nameTextStyle: { color: "#98a5a0", fontSize: 11 },
+          splitLine: { lineStyle: { color: "#efe8da" } },
+          axisLabel: { color: "#6f7f79", fontSize: 11 },
+          axisLine: { show: false }
+        },
+        {
+          type: "value",
+          name: "日均",
+          nameTextStyle: { color: "#98a5a0", fontSize: 11 },
+          splitLine: { show: false },
+          axisLabel: { color: "#c1592f", fontSize: 11 },
+          axisLine: { show: false }
+        }
+      ],
+      series: [
+        {
+          name: "全月接待",
+          type: "bar",
+          data: values,
+          barWidth: "48%",
+          itemStyle: { color: "#2f7a6b", barBorderRadius: [2, 2, 0, 0] },
+          emphasis: { itemStyle: { color: "#1d5c50" } },
+          markPoint: {
+            symbolSize: 44,
+            label: { fontSize: 11, color: "#fff" },
+            data: [
+              { type: "max", name: "最高" },
+              { type: "min", name: "最低" }
+            ]
+          }
+        },
+        {
+          name: "日均接待",
+          type: "line",
+          yAxisIndex: 1,
+          data: daily,
+          smooth: true,
+          symbol: "circle",
+          symbolSize: 6,
+          lineStyle: { width: 2, color: "#c1592f" },
+          itemStyle: { color: "#c1592f", borderColor: "#fff", borderWidth: 1 }
+        }
+      ]
+    });
+    charts.push(chart);
+  }
+
+  /* ---------- 官方口径小卡与说明 ---------- */
+  function renderAnchors(data) {
+    var grid = document.getElementById("anchorGrid");
+    if (grid) {
+      var html = "";
+      var list = data.anchors || [];
+      for (var i = 0; i < list.length; i++) {
+        var a = list[i];
+        html += '<div class="anchor-item">'
+              + '<span class="k">' + YN.escapeHtml(a.label) + '</span>'
+              + '<span class="v">' + YN.escapeHtml(a.value) + '</span>'
+              + '<span class="e">' + YN.escapeHtml(a.extra) + '</span>'
+              + '</div>';
+      }
+      grid.innerHTML = html;
+    }
+    var note = document.getElementById("trafficNote");
+    if (note && data.note) {
+      note.innerHTML = "<b>说明：</b>" + YN.escapeHtml(data.note);
+    }
+  }
+
+  function initTraffic() {
+    if (typeof echarts === "undefined") { return; }
+    YN.loadJSON("tourism.json", function (data) {
+      renderAnchors(data);
+      drawMonth(data);
+    }, function () {
+      var warn = document.getElementById("chartWarn");
+      if (warn) { warn.style.display = "block"; }
+    });
+  }
+
   /* ---------- 汇总数字 ---------- */
   function fillSummary(summary) {
     var total = document.getElementById("statTotal");
@@ -200,6 +330,7 @@
   /* ---------- 启动 ---------- */
   document.addEventListener("DOMContentLoaded", function () {
     initCharts();
+    initTraffic();
     initSeason();
   });
 

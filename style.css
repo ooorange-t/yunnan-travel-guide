@@ -715,3 +715,215 @@ p { margin: 0 0 14px; }
   .site-footer { padding: 40px 0 20px; }
   .to-top { right: 14px; bottom: 18px; }
 }
+
+/* ========== 17. 首页：全年游客量 ========== */
+.traffic-board { background-color: var(--paper); border: 1px solid var(--line); padding: 24px 22px 16px; }
+.chart-wide { width: 100%; height: 380px; }
+
+/* 官方口径小卡 */
+.anchor-grid { display: flex; flex-wrap: wrap; margin: 20px -8px 0; }
+.anchor-item {
+  flex: 1 1 190px;
+  margin: 0 8px 14px;
+  padding: 12px 14px;
+  background-color: #fbf8f2;
+  border-left: 2px solid var(--accent);
+}
+.anchor-item .k { display: block; font-size: 12px; color: #8b9891; letter-spacing: .04em; }
+.anchor-item .v { display: block; font-family: var(--serif); font-size: 19px; color: var(--jade-dark); line-height: 1.45; margin: 2px 0; }
+.anchor-item .e { display: block; font-size: 12px; color: #7f8c86; line-height: 1.7; }
+
+.data-note { font-size: 12.5px; color: #8b9891; line-height: 1.9; margin: 6px 0 0; }
+
+/* ========== 18. 住宿民宿 ========== */
+.chart-tall { height: 540px; }
+.chip-sm { padding: 4px 13px; font-size: 12.5px; }
+.sort-label { font-size: 12.5px; color: #8b9891; margin-right: 4px; letter-spacing: .06em; }
+
+.stay-card {
+  position: relative;
+  height: 100%;
+  background-color: var(--paper);
+  border: 1px solid var(--line);
+  padding: 22px 22px 18px;
+  transition: box-shadow .3s, transform .3s;
+}
+.stay-card:hover { box-shadow: 0 14px 30px rgba(20, 63, 55, .09); }
+.stay-card.stay-top3 { border-top: 3px solid var(--accent); padding-top: 20px; }
+
+.stay-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 4px; }
+.stay-place { font-size: 12px; color: #8b9891; letter-spacing: .08em; }
+.stay-level { font-size: 11.5px; padding: 3px 9px; border-radius: 2px; white-space: nowrap; }
+.stay-level.lv-a { background-color: var(--jade); color: #fff; }
+.stay-level.lv-b { background-color: #efe6d5; color: #8a6b3d; }
+
+.stay-card h3 { font-size: 21px; margin: 6px 0 2px; }
+.stay-type { font-size: 12.5px; color: var(--accent); letter-spacing: .04em; margin-bottom: 12px; }
+
+.score-list { margin: 8px 0 4px; }
+.score-row { display: flex; align-items: center; gap: 10px; margin-bottom: 7px; }
+.score-row .dim { flex: 0 0 68px; font-size: 12.5px; color: #6f7f79; }
+.score-bar { flex: 1 1 auto; height: 6px; background-color: #efe9dd; border-radius: 3px; overflow: hidden; }
+.score-bar i { display: block; height: 100%; background: linear-gradient(90deg, var(--jade-light), var(--jade)); border-radius: 3px; }
+.score-row b { flex: 0 0 32px; text-align: right; font-size: 13px; color: var(--jade-dark); font-weight: 600; }
+
+.stay-total { display: flex; align-items: baseline; gap: 6px; margin: 8px 0 10px; }
+.stay-total b { font-family: var(--serif); font-size: 30px; line-height: 1; color: var(--jade); }
+.stay-total span { font-size: 12px; color: #98a5a0; letter-spacing: .12em; }
+
+.stay-desc { font-size: 14px; color: #3f4b46; }
+.stay-meta { font-size: 13px; color: var(--muted); margin-bottom: 6px; }
+.stay-meta b { color: var(--accent); font-weight: 600; }
+
+.city-tip-card { height: 100%; background-color: var(--paper); border: 1px solid var(--line); padding: 26px 22px; }
+.city-tip-card .no { display: block; font-family: var(--serif); font-size: 12px; color: var(--accent); letter-spacing: .3em; }
+.city-tip-card h3 { font-size: 20px; margin: 8px 0 4px; }
+.city-tip-card .area { font-size: 13px; color: var(--jade); border-bottom: 1px dashed var(--line); padding-bottom: 10px; margin-bottom: 12px; }
+.city-tip-card .budget { font-size: 13px; color: var(--muted); }
+.city-tip-card .budget b { color: var(--accent); font-weight: 600; }
+
+.source-box { background-color: var(--paper); border: 1px solid var(--line); padding: 28px 30px; font-size: 14px; color: #3f4b46; }
+.source-box p:last-child { margin-bottom: 0; }
+.source-box b { color: var(--accent); font-weight: 600; }
+
+/* ========== 19. 新增板块的响应式 ========== */
+@media (max-width: 991px) {
+  .chart-wide { height: 340px; }
+  .chart-tall { height: 470px; }
+}
+
+@media (max-width: 767px) {
+  .traffic-board { padding: 16px 12px 10px; }
+  .chart-wide { height: 300px; }
+  .chart-tall { height: 380px; }
+  .anchor-item { flex: 1 1 100%; margin-bottom: 10px; }
+  .stay-card { padding: 18px 16px 14px; }
+  .stay-card h3 { font-size: 18px; }
+  .stay-head { flex-wrap: wrap; }
+  .score-row .dim { flex: 0 0 62px; font-size: 12px; }
+  .stay-total b { font-size: 26px; }
+  .source-box { padding: 20px 18px; }
+}
+
+/* =========================================================
+   20. 公共交通板块（经典线路页）：城市标签 + 地铁线路卡 + 公交线路卡
+   ========================================================= */
+.city-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  justify-content: center;
+  margin-bottom: 22px;
+}
+.city-tab {
+  border: 1px solid #dcd5c6;
+  background-color: #fff;
+  padding: 8px 13px;
+  font-size: 13.5px;
+  color: #3f4d47;
+  border-radius: 2px;
+  cursor: pointer;
+  transition: border-color .2s ease, background-color .2s ease, color .2s ease;
+}
+.city-tab:hover { border-color: #2f7a6b; color: #1d5c50; }
+.city-tab.active { background-color: var(--jade-dark); border-color: var(--jade-dark); color: #fff; }
+.city-dot {
+  display: inline-block;
+  width: 6px; height: 6px;
+  border-radius: 50%;
+  margin-left: 7px;
+  vertical-align: middle;
+}
+.city-dot.on { background-color: #c9a227; }
+.city-dot.off { background-color: #cfc7b8; }
+.city-tab.active .city-dot.on { background-color: #f0d98a; }
+.city-tab.active .city-dot.off { background-color: rgba(255,255,255,.45); }
+
+.transit-panel {
+  border: 1px solid #e6dfd0;
+  background-color: #fdfbf7;
+  padding: 26px 28px 30px;
+}
+.tr-head { display: flex; align-items: baseline; flex-wrap: wrap; gap: 10px; }
+.tr-area { font-size: 12px; letter-spacing: .08em; color: #98a5a0; }
+.tr-head h3 {
+  font-family: var(--serif);
+  font-size: 24px;
+  color: var(--jade-dark);
+  margin: 0;
+}
+.tr-rail {
+  font-size: 11px;
+  padding: 2px 8px;
+  border: 1px solid #2f7a6b;
+  color: #2f7a6b;
+  border-radius: 2px;
+}
+.tr-rail.none { border-color: #cbc3b3; color: #8b9891; }
+.tr-rail-text { font-size: 13px; color: #7f8c86; margin: 8px 0 4px; }
+.tr-sub {
+  font-size: 14px;
+  letter-spacing: .06em;
+  color: #143f37;
+  margin: 24px 0 12px;
+  padding-bottom: 7px;
+  border-bottom: 1px solid #e6dfd0;
+}
+.metro-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(238px, 1fr)); gap: 12px; }
+.metro-card {
+  background-color: #fff;
+  border: 1px solid #e6dfd0;
+  border-left: 4px solid #2f7a6b;
+  padding: 12px 14px 14px;
+}
+.metro-no { font-size: 13px; font-weight: 600; color: #1d5c50; letter-spacing: .04em; }
+.metro-route { font-size: 14px; color: #2b3a34; margin: 5px 0 2px; }
+.tr-arrow { color: #c1592f; margin: 0 6px; font-size: 12px; }
+.metro-extra { font-size: 12px; color: #8b9891; line-height: 1.75; margin: 2px 0 8px; }
+.metro-meta { display: flex; flex-wrap: wrap; gap: 6px; }
+.metro-meta span { font-size: 11px; background-color: #f4efe4; color: #6f7f79; padding: 2px 7px; }
+.tr-inter { list-style: none; margin: 8px 0 0; padding: 0; }
+.tr-inter li { font-size: 11.5px; color: #7f8c86; line-height: 1.95; }
+.tr-inter li::before { content: "↳"; color: #c1592f; margin-right: 5px; }
+.tr-transfer { max-width: 420px; }
+.tr-transfer table { width: 100%; border-collapse: collapse; font-size: 13px; }
+.tr-transfer th, .tr-transfer td { border-bottom: 1px solid #eee7d8; padding: 7px 8px; text-align: left; }
+.tr-transfer th { font-weight: 400; font-size: 12px; color: #98a5a0; }
+.tr-operator { font-size: 13px; color: #4d5b56; line-height: 1.9; margin: 0 0 12px; }
+.tr-operator b { color: var(--accent); font-weight: 600; }
+.tr-lines { display: grid; grid-template-columns: repeat(auto-fit, minmax(258px, 1fr)); gap: 10px; }
+.tr-line { background-color: #fff; border: 1px dashed #ded6c6; padding: 10px 12px 12px; }
+.tr-line-no { font-size: 13px; font-weight: 600; color: #1d5c50; }
+.tr-line-route { font-size: 13px; color: #2b3a34; margin: 4px 0 3px; }
+.tr-line-note { font-size: 12px; color: #8b9891; line-height: 1.75; }
+.tr-empty { font-size: 13px; color: #7f8c86; background-color: #f7f3e9; padding: 12px 14px; line-height: 1.85; margin: 0; }
+.tr-channels { display: flex; flex-wrap: wrap; gap: 10px; align-items: flex-start; margin-top: 18px; }
+.tr-channels-t { font-size: 12px; color: #98a5a0; padding-top: 5px; }
+.tr-channels ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.tr-channel a, .tr-channel span {
+  display: inline-block;
+  font-size: 12.5px;
+  border: 1px solid #d9d1c0;
+  background-color: #fff;
+  color: #3f4d47;
+  padding: 5px 10px;
+}
+.tr-channel a:hover { border-color: #2f7a6b; color: #1d5c50; }
+.tr-out { color: #c1592f; margin-left: 4px; }
+.tr-tips { margin: 16px 0 0; padding-left: 18px; }
+.tr-tips li { font-size: 13px; color: #5b6b64; line-height: 1.95; }
+.source-list { list-style: none; margin: 10px 0 0; padding: 0; }
+.source-list li { font-size: 12.5px; line-height: 2; color: #8b9891; }
+.source-list a { color: #4d7a6c; border-bottom: 1px dotted #b9cdc6; }
+.source-list a:hover { color: var(--accent); border-color: var(--accent); }
+
+@media (max-width: 991px) {
+  .transit-panel { padding: 22px 20px 26px; }
+}
+@media (max-width: 767px) {
+  .transit-panel { padding: 18px 16px 22px; }
+  .metro-grid, .tr-lines { grid-template-columns: 1fr; }
+  .tr-head h3 { font-size: 21px; }
+  .tr-channels { display: block; }
+  .tr-channels-t { display: block; margin-bottom: 6px; }
+}

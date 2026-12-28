@@ -2,8 +2,8 @@
 <!--
   index.html —— 云南旅游攻略 · 首页
   内容：站点介绍、四大片区、本站用户统计（ECharts 读 users.json）、
-        出行季节、推荐线路入口。
-  技术：HTML 结构 + style.css 统一样式 + Bootstrap 栅格 + ECharts 图表 + JavaScript 交互。
+        2025 年各月游客量（ECharts 读 tourism.json）、出行季节、推荐线路入口。
+  技术：HTML 结构 + css/style.css 统一样式 + Bootstrap 栅格 + ECharts 图表 + JavaScript 交互。
   作者：ooorange-t
 -->
 <html lang="zh-CN">
@@ -36,6 +36,7 @@
           <li data-page="routes"><a href="routes.html">经典线路</a></li>
           <li data-page="spots"><a href="spots.html">景点图鉴</a></li>
           <li data-page="food"><a href="food.html">云南美食</a></li>
+          <li data-page="stay"><a href="stay.html">住宿民宿</a></li>
           <li data-page="guide"><a href="guide.html">行程规划</a></li>
           <li data-page="tips"><a href="tips.html">出行贴士</a></li>
           <li class="nav-auth"><a href="login.html">登录 / 注册</a></li>
@@ -134,7 +135,7 @@
         <span class="en">Site Statistics</span>
         <h2>本站用户统计</h2>
         <div class="rule"></div>
-        <p>下面的图表由 JavaScript 读取 data 文件夹中的 users.json 后，用 ECharts 绘制，数值与数据文件完全一致。</p>
+        <p>下面的图表由 JavaScript 读取目录下的 users.json 后，用 ECharts 绘制，数值与数据文件完全一致。</p>
       </div>
 
       <!-- 汇总数字：由 home.js 从 users.json 的 summary 读取后填入 -->
@@ -166,6 +167,32 @@
 
       <p id="chartWarn" style="display:none;text-align:center;color:#b23b2e;font-size:14px;margin-top:10px;">
         图表没有显示出来：请用 VS Code 的 Live Server 打开本站（http 地址），双击打开的 file 地址无法读取本地 JSON 文件。
+      </p>
+    </div>
+  </section>
+
+  <!-- ============ 二补、2025 年各月游客量（官方口径 + 组合图） ============ -->
+  <section class="section" id="traffic">
+    <div class="container">
+      <div class="section-head">
+        <span class="en">Visitors by Month</span>
+        <h2>去年，每个月来了多少人</h2>
+        <div class="rule"></div>
+        <p>2025 年云南全省接待游客 7.82 亿人次，同比增长 11.8%。官方没有逐月公布这个数字，下面这张图以官方公开的四组口径为约束推算月度分布，看的是“什么时候最挤、什么时候最省心”。</p>
+      </div>
+
+      <div class="traffic-board">
+        <div id="chartMonth" class="chart-wide"></div>
+        <p class="chart-note">图表 4 · 柱线组合图 · 2025 年云南各月接待游客量（万人次，推算值）</p>
+
+        <!-- 五个官方口径，由 home.js 从 tourism.json 渲染 -->
+        <div class="anchor-grid" id="anchorGrid"></div>
+
+        <p class="data-note" id="trafficNote"></p>
+      </div>
+
+      <p style="text-align:center;margin-top:26px;">
+        <a href="guide.html" class="btn-line" role="button">按我的天数算一条线路</a>
       </p>
     </div>
   </section>
@@ -271,6 +298,7 @@
             <li><a href="routes.html">经典线路</a></li>
             <li><a href="spots.html">景点图鉴</a></li>
             <li><a href="food.html">云南美食</a></li>
+            <li><a href="stay.html">住宿民宿</a></li>
           </ul>
         </div>
         <div class="col-md-3 col-sm-6">

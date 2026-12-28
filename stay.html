@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<!--
+  stay.html —— 云南旅游攻略 · 住宿民宿
+  内容：云南省十家“国字号”等级民宿（甲级 / 乙级）、四维打分（经济实惠、风景迷人、
+        饭菜可口、装修风格）、两张 ECharts 图（四维对比条形图、综合前三雷达图），
+        以及昆明、香格里拉、西双版纳三个暂无等级民宿入选城市的住宿区域建议。
+  数据：stays.json（等级取自文化和旅游部 2025 年全国甲级、乙级旅游民宿公告；
+        四维分数为本站相对分，页面内已注明）。
+  技术：HTML 结构 + css/style.css 统一样式 + Bootstrap 栅格 + ECharts + JavaScript 筛选排序。
+  作者：ooorange-t
+-->
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="云南住宿民宿：十家全国等级民宿的四维打分与选择建议。">
+  <title>住宿民宿 · 云南旅游攻略</title>
+  <link rel="stylesheet" href="bootstrap.min.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ============ 导航栏（全站统一，各页面完全相同） ============ -->
+  <nav class="navbar navbar-default navbar-fixed-top site-nav">
+    <div class="container">
+      <div class="navbar-header">
+        <button type="button" class="navbar-toggle collapsed" data-toggle="collapse" data-target="#mainNav" aria-expanded="false">
+          <span class="sr-only">展开导航</span>
+          <span class="icon-bar"></span>
+          <span class="icon-bar"></span>
+          <span class="icon-bar"></span>
+        </button>
+        <a class="navbar-brand" href="index.html"><span class="brand-mark">滇</span>云南旅游攻略</a>
+      </div>
+      <div class="collapse navbar-collapse" id="mainNav">
+        <ul class="nav navbar-nav navbar-right" id="mainMenu">
+          <li data-page="index"><a href="index.html">首页</a></li>
+          <li data-page="routes"><a href="routes.html">经典线路</a></li>
+          <li data-page="spots"><a href="spots.html">景点图鉴</a></li>
+          <li data-page="food"><a href="food.html">云南美食</a></li>
+          <li data-page="stay"><a href="stay.html">住宿民宿</a></li>
+          <li data-page="guide"><a href="guide.html">行程规划</a></li>
+          <li data-page="tips"><a href="tips.html">出行贴士</a></li>
+          <li class="nav-auth"><a href="login.html">登录 / 注册</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <section class="page-band">
+    <div class="container">
+      <span class="en">Where to Stay</span>
+      <h1>住哪儿 · 十家等级民宿</h1>
+      <p>不按广告排，按“国字号”名单排。十家民宿都是从文化和旅游部 2025 年全国甲级、乙级旅游民宿公告里挑出来的，再按经济实惠、风景、饭菜、装修四个维度打分。</p>
+    </div>
+  </section>
+
+  <section class="section-tight">
+    <div class="container">
+
+      <div class="photo-hint">
+        <b>这一页怎么用：</b>先看两张图（四维对比、综合前三），再用城市筛选和维度排序找一家。等级来自文化和旅游部公告，四维分数是本站给的相对分，只用于同页排序，不是官方评分，也不等于房价。
+      </div>
+
+      <!-- ============ 图表区 ============ -->
+      <div class="row">
+        <div class="col-md-7 col-sm-12" style="margin-bottom:24px;">
+          <div class="chart-box">
+            <div id="chartDims" class="chart chart-tall"></div>
+            <p class="chart-note">图表 1 · 分组条形图 · 十家民宿的四维得分（5 分制）</p>
+          </div>
+        </div>
+        <div class="col-md-5 col-sm-12" style="margin-bottom:24px;">
+          <div class="chart-box">
+            <div id="chartRadar" class="chart chart-tall"></div>
+            <p class="chart-note">图表 2 · 雷达图 · 综合分前三的四个维度对比</p>
+          </div>
+        </div>
+      </div>
+      <p id="stayWarn" style="display:none;text-align:center;color:#b23b2e;font-size:14px;margin:6px 0 20px;">
+        图表与卡片没有显示出来：请用 VS Code 的 Live Server 打开本站（http 地址），双击打开的 file 地址无法读取本地 JSON 文件。
+      </p>
+
+      <!-- ============ 筛选与排序 ============ -->
+      <div class="text-center" id="stayFilter" style="margin:34px 0 8px;">
+        <span class="chip active" data-city="all">全部</span>
+        <span class="chip" data-city="大理">大理州</span>
+        <span class="chip" data-city="丽江">丽江</span>
+        <span class="chip" data-city="腾冲">腾冲</span>
+        <span class="chip" data-city="红河">红河</span>
+        <span class="chip" data-city="玉溪">玉溪</span>
+      </div>
+
+      <div class="text-center" id="staySort" style="margin-bottom:14px;">
+        <span class="sort-label">排序：</span>
+        <span class="chip chip-sm active" data-sort="total">综合</span>
+        <span class="chip chip-sm" data-sort="save">经济实惠</span>
+        <span class="chip chip-sm" data-sort="view">风景迷人</span>
+        <span class="chip chip-sm" data-sort="food">饭菜可口</span>
+        <span class="chip chip-sm" data-sort="design">装修风格</span>
+      </div>
+
+      <p class="result-count" id="stayCount">共 10 家民宿</p>
+
+      <!-- 民宿卡片由 stay.js 渲染到这里 -->
+      <div class="row" id="stayList"></div>
+
+      <p class="empty-tip" id="stayEmpty" style="display:none;">这个城市暂时没有收录等级民宿，换一个城市看看。</p>
+
+    </div>
+  </section>
+
+  <!-- ============ 三个城市的住宿建议 ============ -->
+  <section class="section section-alt">
+    <div class="container">
+      <div class="section-head">
+        <span class="en">Three Cities</span>
+        <h2>这三个城市，怎么住</h2>
+        <div class="rule"></div>
+        <p>昆明、香格里拉、西双版纳目前都没有民宿进入全国等级名单——这三地以城市酒店和度假村为主。与其硬凑名字，不如说清楚该住哪一片。</p>
+      </div>
+      <div class="row" id="cityTips"></div>
+    </div>
+  </section>
+
+  <!-- ============ 数据来源 ============ -->
+  <section class="section section-paper">
+    <div class="container">
+      <div class="section-head">
+        <span class="en">Sources</span>
+        <h2>等级是怎么来的</h2>
+        <div class="rule"></div>
+        <p>评等级不是发牌子，是按《旅游民宿基本要求与等级划分》（GB/T 41648—2022）逐项打分：环境和建筑、设施和设备、服务和接待、特色和其他四大项。</p>
+      </div>
+      <div class="row">
+        <div class="col-md-8 col-md-offset-2">
+          <div class="source-box">
+            <p><b>名单出处：</b>文化和旅游部《关于发布 2025 年全国甲级、乙级旅游民宿的公告》（文旅市场发〔2026〕8 号，2026 年 1 月 26 日发布）。全国共评定甲级 81 家、乙级 104 家。</p>
+            <p><b>云南入选：</b>甲级 3 家（巍山颐和耘熹进士第民宿、大理大吉民宿、新平树几山舍），乙级 5 家（宾川鸡足山远方的家、剑川坡无是、建水深几许民宿、建水闲庭精品度假民宿、个旧山水云间小院）。</p>
+            <p><b>通过复核：</b>腾冲桫椤庄园、丽江文晋院客栈（甲级），文山仙人居客栈（乙级）。本站收录了前两家。</p>
+            <p style="margin-bottom:0;"><b>四维分数：</b>由本站按公开资料与住客评价倾向给出，5 分制，只用于本页排序，会随季节、房型和经营者变化，不作为消费依据。</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="row">
+        <div class="col-md-4 col-sm-6">
+          <h4><span class="brand-mark" style="border-color:rgba(255,255,255,.5);color:#fff;">滇</span>云南旅游攻略</h4>
+          <p>住得对，行程就顺了一半。这一页只收有据可查的等级民宿。</p>
+        </div>
+        <div class="col-md-3 col-sm-6">
+          <h4>页面</h4>
+          <ul>
+            <li><a href="index.html">首页</a></li>
+            <li><a href="routes.html">经典线路</a></li>
+            <li><a href="spots.html">景点图鉴</a></li>
+            <li><a href="food.html">云南美食</a></li>
+            <li><a href="stay.html">住宿民宿</a></li>
+          </ul>
+        </div>
+        <div class="col-md-3 col-sm-6">
+          <h4>继续</h4>
+          <ul>
+            <li><a href="guide.html">行程规划</a></li>
+            <li><a href="tips.html">出行贴士</a></li>
+            <li><a href="login.html">登录 / 注册</a></li>
+          </ul>
+        </div>
+        <div class="col-md-2 col-sm-6">
+          <h4>说明</h4>
+          <p style="font-size:13px;">等级名单以文化和旅游部公告为准，房型与价格请以民宿实时报价为准。</p>
+        </div>
+      </div>
+      <div class="foot-bottom">
+        &copy; <span data-year>2026</span> 云南旅游攻略
+        <span class="split">|</span> 网络应用开发 · 综合实验一
+        <span class="split">|</span> ooorange-t
+      </div>
+    </div>
+  </footer>
+
+  <script src="jquery.min.js"></script>
+  <script src="bootstrap.min.js"></script>
+  <script src="echarts.min.js"></script>
+  <script src="common.js"></script>
+  <script src="stay.js"></script>
+</body>
+</html>
